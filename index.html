@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Group 7 | Which class do you belong to?</title>
+<meta name="description" content="Group 7 customer segmentation: find out whether you are a high-value or budget customer.">
+<meta name="theme-color" content="#0F3D2E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%230F3D2E%22/%3E%3Ctext%20x%3D%2232%22%20y%3D%2243%22%20font-size%3D%2230%22%20font-weight%3D%22800%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%20font-family%3D%22Arial%2Csans-serif%22%3EG7%3C/text%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root { --ink:#0F3D2E; --leaf:#2F7D5B; --bg:#F4F7F5; --line:#DCE6E0; --text:#3D4F46; }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  [id] { scroll-margin-top: 4.5rem; }
+  body { margin:0; background:var(--bg); color:var(--text); font-family:'DM Sans',sans-serif; line-height:1.6; }
+  h1,h2,h3 { font-family:'Bricolage Grotesque',sans-serif; color:var(--ink); margin:0; }
+
+  /* Navigation bar */
+  .nav { position:sticky; top:0; z-index:10; background:rgba(244,247,245,.92); backdrop-filter:blur(8px); border-bottom:1px solid var(--line); }
+  .nav-in { max-width:1100px; margin:0 auto; padding:.7rem 1.2rem; display:flex; align-items:center; justify-content:space-between; }
+  .brand { display:flex; align-items:center; gap:.6rem; text-decoration:none; color:var(--ink); font-family:'Bricolage Grotesque',sans-serif; font-weight:800; font-size:1.15rem; }
+  .logo { background:var(--ink); color:#fff; border-radius:10px; padding:.15rem .55rem; }
+  .links a { margin-left:1.4rem; text-decoration:none; color:var(--text); font-weight:700; padding:.3rem 0; border-bottom:3px solid transparent; }
+  .links a:hover, .links a.active { color:var(--ink); border-bottom-color:var(--leaf); }
+
+  .wrap { max-width:1100px; margin:0 auto; padding:1.5rem 1.2rem 3rem; }
+  .hero { background:var(--ink); border-radius:20px; padding:2.2rem 2.4rem; margin-bottom:1.5rem; }
+  .hero h1 { color:#fff; font-size:clamp(2rem,5vw,2.8rem); font-weight:800; }
+  .hero p { color:#BFDCCD; font-size:1.1rem; margin:.4rem 0 0; max-width:34rem; }
+  .grid { display:grid; grid-template-columns:1fr 1.2fr; gap:1.5rem; align-items:start; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:16px; padding:1.4rem 1.6rem; }
+  .card h3 { margin-bottom:.6rem; }
+  label { display:block; font-weight:700; color:var(--ink); margin-top:1rem; }
+  .hint { font-size:.85rem; color:#5A6B62; margin:0 0 .3rem; }
+  input[type=number] { width:100%; padding:.65rem .8rem; border:1px solid var(--line); border-radius:10px; font:inherit; background:#fff; }
+  input[type=range] { width:100%; margin:.5rem 0 0; accent-color:var(--leaf); }
+  input:focus-visible, button:focus-visible, a:focus-visible { outline:3px solid var(--leaf); outline-offset:2px; }
+  .submit { width:100%; margin-top:1.4rem; padding:.75rem; border:none; border-radius:10px; background:var(--ink); color:#fff; font:inherit; font-weight:700; cursor:pointer; }
+  .submit:hover { background:var(--leaf); }
+  .examples { display:flex; gap:.6rem; flex-wrap:wrap; margin-bottom:.4rem; }
+  .ghost { border:1px solid var(--ink); background:#fff; color:var(--ink); border-radius:99px; padding:.3rem .9rem; font:inherit; font-size:.9rem; font-weight:700; cursor:pointer; }
+  .ghost:hover { background:var(--ink); color:#fff; }
+  .chip { display:inline-block; background:var(--c); color:#fff; border-radius:99px; padding:.15rem .8rem; font-size:.85rem; font-weight:700; }
+  .result { border-left:10px solid var(--c); }
+  table { width:100%; border-collapse:collapse; margin-top:1rem; font-size:.95rem; }
+  th, td { text-align:left; padding:.45rem .3rem; border-top:1px solid var(--line); }
+  th { color:var(--ink); }
+  .section-title { margin:2.5rem 0 1rem; font-size:1.6rem; }
+  .groups { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:1.2rem; }
+  .group { border-top:8px solid var(--c); }
+  .group.picked { box-shadow:0 0 0 3px var(--c); }
+  .small { margin:.15rem 0; font-size:.95rem; }
+  .stack > * + * { margin-top:1rem; }
+
+  .banner { background:var(--c); color:#fff; border-radius:20px; padding:1.8rem 2rem; animation:pop .4s ease-out; }
+  .banner p { font-size:1.3rem; margin:0; opacity:.9; }
+  .banner h2 { color:#fff; font-size:clamp(2.2rem,5vw,3.3rem); font-weight:800; line-height:1.1; margin-top:.2rem; }
+  @keyframes pop { from { transform:scale(.97); opacity:0; } to { transform:scale(1); opacity:1; } }
+  @media (prefers-reduced-motion:reduce) { .banner { animation:none; } html { scroll-behavior:auto; } }
+  .pie-row { display:flex; align-items:center; gap:1.4rem; flex-wrap:wrap; }
+  .pie { width:170px; height:170px; flex-shrink:0; }
+  .slice { transition:stroke-width .15s; }
+  .slice:hover { stroke-width:8.5; }
+  .pie-number { font-family:'Bricolage Grotesque',sans-serif; font-size:8px; font-weight:800; fill:var(--ink); }
+  .dot { display:inline-block; width:12px; height:12px; border-radius:50%; margin-right:.5rem; }
+  .you { background:var(--ink); color:#fff; border-radius:99px; padding:.05rem .6rem; font-size:.8rem; font-weight:700; margin-left:.3rem; }
+  @media (max-width:760px) { .grid { grid-template-columns:1fr; } .hero { padding:1.6rem; } }
+</style>
+</head>
+<body>
+<nav class="nav">
+  <div class="nav-in">
+    <a class="brand" href="#predict"><span class="logo">G7</span><span>Group 7</span></a>
+  </div>
+</nav>
+
+<div class="wrap">
+  <div class="hero">
+    <h1>Which class do you belong to?</h1>
+    <p>We’ll be pleased to tell you. Change any detail below and your class updates instantly.</p>
+  </div>
+
+  <section id="predict">
+    <div class="grid">
+      <form class="card" id="form">
+        <h3>Customer details</h3>
+        <div class="examples">
+          <button type="button" class="ghost" data-example="high">Try a high-value example</button>
+          <button type="button" class="ghost" data-example="budget">Try a budget example</button>
+        </div>
+
+        <label for="income">Yearly income</label>
+        <input id="income" type="number" min="0" step="1000" value="50000" required>
+        <input id="income-r" type="range" min="0" max="200000" step="1000" value="50000" aria-label="Yearly income slider">
+
+        <label for="spending">Total spending</label>
+        <p class="hint">All product categories added together.</p>
+        <input id="spending" type="number" min="0" step="50" value="600" required>
+        <input id="spending-r" type="range" min="0" max="2500" step="50" value="600" aria-label="Total spending slider">
+
+        <label for="purchases">Total purchases</label>
+        <p class="hint">Web, catalog and store purchases added together.</p>
+        <input id="purchases" type="number" min="0" step="1" value="12" required>
+        <input id="purchases-r" type="range" min="0" max="45" step="1" value="12" aria-label="Total purchases slider">
+
+        <label for="children">Children at home</label>
+        <p class="hint">Kids and teenagers added together.</p>
+        <input id="children" type="number" min="0" max="6" step="1" value="1" required>
+        <input id="children-r" type="range" min="0" max="6" step="1" value="1" aria-label="Children at home slider">
+
+        <button type="submit" class="submit">Find customer group</button>
+      </form>
+
+      <div class="stack">
+        <div id="banner" aria-live="polite"></div>
+        <div id="result" class="stack"></div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<script>
+// Model values exported from the trained K-Means model and scaler
+const DATA = {"mean": [52237.97544642857, 605.7982142857143, 12.537053571428572, 0.9504464285714286], "scale": [25032.36643728947, 602.1148423595522, 7.2041321399587925, 0.751634989768563], "centers": [[0.7680422367248477, 0.9764541506826623, 0.9566679009655538, -0.5599962156425866], [-0.5813025556388076, -0.7390417689480553, -0.7240662936719678, 0.4238402730157664]], "segments": [{"name": "High-value customers", "advice": "Higher income and much higher spending, with frequent purchases. Protect this group: offer loyalty rewards, early access to new and premium products, and personal recommendations. They buy for quality, so avoid heavy discounts.", "means": [71463.9, 1193.7, 19.4, 0.5], "count": 965}, {"name": "Budget customers", "advice": "Lower income and low spending. Use discounts, coupons, multi-buy deals and value packs, and keep messages short and focused on savings. Small offers that raise the number of purchases can move them towards the high-value group.", "means": [37686.6, 160.8, 7.3, 1.3], "count": 1275}]};
+const COLORS = ["#2F7D5B", "#B05F06"];
+const LABELS = ["Income", "Total spending", "Total purchases", "Children at home"];
+const FIELDS = ["income", "spending", "purchases", "children"];
+const EXAMPLES = { high: [85000, 1500, 22, 0], budget: [30000, 120, 6, 2] };
+let shownClass = -1;
+
+// PREDICT START
+function predict(values) {
+  // 1. Scale the input the same way the notebook did
+  const scaled = values.map((v, i) => (v - DATA.mean[i]) / DATA.scale[i]);
+  // 2. Find the nearest group centre
+  let best = 0;
+  let bestDistance = Infinity;
+  DATA.centers.forEach((center, k) => {
+    let distance = 0;
+    center.forEach((c, i) => { distance += (c - scaled[i]) ** 2; });
+    if (distance < bestDistance) { bestDistance = distance; best = k; }
+  });
+  return best;
+}
+// PREDICT END
+
+function fmt(n) { return Math.round(n).toLocaleString("en-US"); }
+function signed(n) { return (n >= 0 ? "+" : "−") + fmt(Math.abs(n)); }
+
+function pieHtml(chosen) {
+  const total = DATA.segments.reduce((sum, s) => sum + s.count, 0);
+  let circles = "";
+  let legend = "";
+  let centre = "";
+  let start = 25; // start drawing at the top of the circle
+  DATA.segments.forEach((s, k) => {
+    const percent = s.count * 100 / total;
+    const mine = k === chosen;
+    circles += `<circle class="slice" cx="21" cy="21" r="15.9155" fill="none" stroke="${COLORS[k]}" stroke-width="7" stroke-dasharray="${percent.toFixed(2)} ${(100 - percent).toFixed(2)}" stroke-dashoffset="${start.toFixed(2)}" opacity="${mine ? 1 : 0.25}"><title>${s.name}: ${Math.round(percent)}% (${fmt(s.count)} customers)</title></circle>`;
+    start -= percent;
+    legend += `<p class="small"><span class="dot" style="background:${COLORS[k]}"></span><b>${s.name}</b>: ${Math.round(percent)}% of customers (${fmt(s.count)}) ${mine ? '<span class="you">You are here</span>' : ""}</p>`;
+    if (mine) centre = `<text x="21" y="22" text-anchor="middle" class="pie-number">${Math.round(percent)}%</text>`;
+  });
+  return `<div class="card"><h3>Where you fit among our customers</h3>
+    <div class="pie-row"><svg viewBox="0 0 42 42" class="pie" role="img" aria-label="Share of customers in each class">${circles}${centre}</svg><div>${legend}</div></div></div>`;
+}
+
+// Read the form, predict, and redraw the results
+function update() {
+  const raw = FIELDS.map(id => document.getElementById(id).value);
+  if (raw.some(v => v === "" || Number(v) < 0)) return; // wait until every box has a valid number
+  const values = raw.map(Number);
+  const k = predict(values);
+  const s = DATA.segments[k];
+
+  // Only redraw the big display when the class changes, so it does not flicker while sliding
+  if (k !== shownClass) {
+    document.getElementById("banner").innerHTML = `<div class="banner" style="--c:${COLORS[k]}">
+      <p>You’re in this class</p>
+      <h2>${s.name}</h2></div>`;
+    shownClass = k;
+  }
+
+  let rows = "";
+  values.forEach((v, i) => {
+    rows += `<tr><td>${LABELS[i]}</td><td>${fmt(v)}</td><td>${fmt(s.means[i])}</td><td>${signed(v - s.means[i])}</td></tr>`;
+  });
+  document.getElementById("result").innerHTML = pieHtml(k) + `<div class="card result" style="--c:${COLORS[k]}">
+    <span class="chip">Group ${k + 1}</span>
+    <p style="margin-top:.6rem">${s.advice}</p>
+    <table><tr><th>This customer compared with the group</th><th>Customer</th><th>Group average</th><th>Difference</th></tr>${rows}</table></div>`;
+}
+
+// Keep each number box and its slider in step, and update on every change
+FIELDS.forEach(id => {
+  const box = document.getElementById(id);
+  const slider = document.getElementById(id + "-r");
+  box.addEventListener("input", () => { slider.value = box.value; update(); });
+  slider.addEventListener("input", () => { box.value = slider.value; update(); });
+});
+
+// Example buttons fill in typical customers
+document.querySelectorAll("[data-example]").forEach(button => {
+  button.addEventListener("click", () => {
+    EXAMPLES[button.dataset.example].forEach((value, i) => {
+      document.getElementById(FIELDS[i]).value = value;
+      document.getElementById(FIELDS[i] + "-r").value = value;
+    });
+    update();
+  });
+});
+
+document.getElementById("form").addEventListener("submit", function (e) {
+  e.preventDefault();
+  update();
+});
+
+update(); // show a first result straight away
+</script>
+</body>
+</html>
